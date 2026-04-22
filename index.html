@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Book a Demo</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['"Open Sans"', 'ui-sans-serif', 'system-ui'],
+          display: ['"Galano Grotesque"', '"Open Sans"', 'sans-serif'],
+        },
+        colors: {
+          navy:    '#00183E', // primary bg
+          teal:    '#004742', // secondary bg / surfaces
+          turquoise:'#00CCC2', // primary brand
+          yellow:  '#F8D210', // accent (sparing)
+          orange:  '#FF8000', // accent (sparing)
+          pink:    '#FA26A0', // accent (sparing)
+        },
+      },
+    },
+  };
+</script>
+<style>
+  /* Brand font — Galano Grotesque (local) */
+  @font-face {
+    font-family: 'Galano Grotesque';
+    src: url('assets/fonts/GalanoGrotesqueRegular.otf') format('opentype');
+    font-weight: 400; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: 'Galano Grotesque';
+    src: url('assets/fonts/GalanoGrotesqueItalic.otf') format('opentype');
+    font-weight: 400; font-style: italic; font-display: swap;
+  }
+  @font-face {
+    font-family: 'Galano Grotesque';
+    src: url('assets/fonts/GalanoGrotesqueMedium.otf') format('opentype');
+    font-weight: 500; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: 'Galano Grotesque';
+    src: url('assets/fonts/GalanoGrotesqueMediumItalic.otf') format('opentype');
+    font-weight: 500; font-style: italic; font-display: swap;
+  }
+  @font-face {
+    font-family: 'Galano Grotesque';
+    src: url('assets/fonts/GalanoGrotesqueBold.otf') format('opentype');
+    font-weight: 700; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: 'Galano Grotesque';
+    src: url('assets/fonts/GalanoGrotesqueBoldItalic.otf') format('opentype');
+    font-weight: 700; font-style: italic; font-display: swap;
+  }
+
+  :root {
+    --navy: #00183E;
+    --teal: #004742;
+    --turquoise: #00CCC2;
+    --yellow: #F8D210;
+    --orange: #FF8000;
+    --pink: #FA26A0;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Open Sans', ui-sans-serif, system-ui, sans-serif;
+    background: var(--navy);
+    color: #EAF0F6;
+    font-weight: 400;
+  }
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Galano Grotesque', 'Open Sans', sans-serif;
+    letter-spacing: -0.015em;
+  }
+  .bg-grad {
+    background:
+      radial-gradient(ellipse 70% 50% at 85% -10%, rgba(0,204,194,0.18), transparent 60%),
+      radial-gradient(ellipse 55% 45% at 10% 10%, rgba(0,71,66,0.55), transparent 60%);
+  }
+  .surface {
+    background: rgba(255,255,255,0.035);
+    border: 1px solid rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+  }
+  .ring-glow:focus {
+    outline: none;
+    border-color: rgba(0,204,194,0.55);
+    box-shadow: 0 0 0 4px rgba(0,204,194,0.12);
+  }
+  .pill-dot {
+    width:6px;height:6px;border-radius:9999px;background: var(--turquoise);
+    box-shadow: 0 0 0 4px rgba(0,204,194,0.18);
+  }
+  .italic-serif {
+    font-family: 'Galano Grotesque', sans-serif;
+    font-style: italic;
+    font-weight: 500;
+    color: var(--turquoise);
+  }
+  .feature-card { transition: all .25s ease; }
+  .feature-card:hover { transform: translateY(-2px); border-color: rgba(0,204,194,0.35); }
+  .btn-primary {
+    background: var(--turquoise);
+    color: var(--navy);
+    box-shadow: 0 10px 30px -12px rgba(0,204,194,0.45), inset 0 1px 0 rgba(255,255,255,0.35);
+  }
+  .btn-primary:hover { filter: brightness(1.05); }
+  .divider-fade {
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+    height: 1px;
+  }
+  .check-icon {
+    display:inline-flex;width:18px;height:18px;border-radius:9999px;
+    background: rgba(0,204,194,0.15); color: var(--turquoise);
+    align-items:center;justify-content:center;font-size:11px;flex-shrink:0;margin-top:2px;
+  }
+  /* JPEG client logos sit on a light tile so they read on dark bg */
+  .logo-tile {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 14px 18px;
+    display:flex;align-items:center;justify-content:center;
+    min-height: 64px;
+    filter: saturate(0.9);
+  }
+  .logo-tile { min-height: 88px; padding: 18px 22px; }
+  .logo-tile img { max-height: 52px; max-width: 180px; width:auto; object-fit: contain; display:block; }
+  /* Accent flecks — used sparingly */
+  .accent-underline-y { background: linear-gradient(90deg, var(--yellow), var(--yellow)) left bottom / 100% 3px no-repeat; padding-bottom: 2px; }
+  .accent-dot-o { color: var(--orange); }
+  .accent-dot-p { color: var(--pink); }
+
+  /* Section differentiators */
+  .section-teal {
+    background:
+      radial-gradient(ellipse 60% 40% at 20% 0%, rgba(0,204,194,0.10), transparent 60%),
+      linear-gradient(180deg, rgba(0,71,66,0.35), rgba(0,24,62,0) 70%);
+    border-top: 1px solid rgba(0,204,194,0.12);
+    border-bottom: 1px solid rgba(0,204,194,0.12);
+  }
+  .section-deep {
+    background:
+      radial-gradient(ellipse 50% 35% at 80% 100%, rgba(0,204,194,0.10), transparent 60%),
+      linear-gradient(180deg, rgba(0,24,62,0) 0%, rgba(0,71,66,0.25) 100%);
+  }
+
+  /* Scroll reveal animations */
+  .reveal { opacity: 0; transform: translateY(40px) scale(0.98); transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
+  .reveal.in-view { opacity: 1; transform: translateY(0) scale(1); }
+  .reveal-left { opacity: 0; transform: translateX(-30px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+  .reveal-left.in-view { opacity: 1; transform: translateX(0); }
+  .reveal-right { opacity: 0; transform: translateX(30px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+  .reveal-right.in-view { opacity: 1; transform: translateX(0); }
+  .reveal-stagger > * { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease-out, transform 0.7s ease-out; }
+  .reveal-stagger.in-view > *:nth-child(1) { opacity: 1; transform: none; transition-delay: 0.05s; }
+  .reveal-stagger.in-view > *:nth-child(2) { opacity: 1; transform: none; transition-delay: 0.15s; }
+  .reveal-stagger.in-view > *:nth-child(3) { opacity: 1; transform: none; transition-delay: 0.25s; }
+  .reveal-stagger.in-view > *:nth-child(4) { opacity: 1; transform: none; transition-delay: 0.35s; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal, .reveal-left, .reveal-right, .reveal-stagger > * { opacity: 1 !important; transform: none !important; transition: none !important; }
+  }
+
+  /* =========================
+     In-mockup animations
+     ========================= */
+  /* Bar chart: grow from 0 */
+  @keyframes barGrow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  .anim-bar { transform-origin: bottom; transform: scaleY(0); }
+  .playing .anim-bar { animation: barGrow 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+  .playing .anim-bar:nth-child(1) { animation-delay: 0.1s; }
+  .playing .anim-bar:nth-child(2) { animation-delay: 0.2s; }
+  .playing .anim-bar:nth-child(3) { animation-delay: 0.3s; }
+  .playing .anim-bar:nth-child(4) { animation-delay: 0.4s; }
+  .playing .anim-bar:nth-child(5) { animation-delay: 0.5s; }
+  .playing .anim-bar:nth-child(6) { animation-delay: 0.6s; }
+  .playing .anim-bar:nth-child(7) { animation-delay: 0.7s; }
+
+  /* Poll bar: fill width from 0 */
+  .mock-bar.anim-fill { width: 0 !important; transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
+  .playing .mock-bar.anim-fill[data-w="62"] { width: 62% !important; transition-delay: 0.3s; }
+  .playing .mock-bar.anim-fill[data-w="28"] { width: 28% !important; transition-delay: 0.5s; }
+  .playing .mock-bar.anim-fill[data-w="10"] { width: 10% !important; transition-delay: 0.7s; }
+
+  /* LIVE pulse */
+  @keyframes livePulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(250,38,160,0.6); }
+    50% { box-shadow: 0 0 0 6px rgba(250,38,160,0); }
+  }
+  .anim-live { animation: livePulse 1.6s ease-in-out infinite; border-radius: 9999px; }
+
+  /* Online dot pulse (turquoise) */
+  @keyframes onlinePulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(0,204,194,0.55); }
+    50% { box-shadow: 0 0 0 8px rgba(0,204,194,0); }
+  }
+  .anim-online { animation: onlinePulse 2s ease-in-out infinite; }
+
+  /* Floating badge bob */
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  .anim-bob { animation: bob 3.5s ease-in-out infinite; }
+  .anim-bob-delay { animation: bob 3.5s ease-in-out infinite; animation-delay: 1.2s; }
+
+  /* Attendee row slide-in + stagger */
+  @keyframes rowIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .anim-row { opacity: 0; }
+  .playing .anim-row { animation: rowIn 0.5s ease-out forwards; }
+  .playing .anim-row:nth-child(1) { animation-delay: 0.15s; }
+  .playing .anim-row:nth-child(2) { animation-delay: 0.3s; }
+  .playing .anim-row:nth-child(3) { animation-delay: 0.45s; }
+  .playing .anim-row:nth-child(4) { animation-delay: 0.6s; }
+
+  /* Area chart draw */
+  @keyframes drawPath {
+    from { stroke-dashoffset: 600; }
+    to { stroke-dashoffset: 0; }
+  }
+  .anim-path { stroke-dasharray: 600; stroke-dashoffset: 600; }
+  .playing .anim-path { animation: drawPath 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards; }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .anim-fade { opacity: 0; }
+  .playing .anim-fade { animation: fadeIn 0.8s ease-out 0.6s forwards; }
+  .playing .anim-fade.delay-2 { animation-delay: 1.2s; }
+
+  /* Counter number — pulse in */
+  @keyframes numPop { from { opacity:0; transform: translateY(6px); } to { opacity:1; transform: translateY(0); } }
+  .anim-num { opacity: 0; }
+  .playing .anim-num { animation: numPop 0.7s ease-out forwards; animation-delay: 0.4s; }
+
+  /* Play button pulse in video mockup */
+  @keyframes playPulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,255,255,0.25); }
+    50% { transform: scale(1.08); box-shadow: 0 0 0 14px rgba(255,255,255,0); }
+  }
+  .anim-play { animation: playPulse 2.2s ease-in-out infinite; }
+
+  /* Typing caret for search input */
+  @keyframes blink { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
+  .anim-caret { animation: blink 1s steps(1) infinite; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .playing .anim-bar, .playing .mock-bar.anim-fill, .anim-live, .anim-online,
+    .anim-bob, .anim-bob-delay, .playing .anim-row, .playing .anim-path,
+    .playing .anim-fade, .playing .anim-num, .anim-play, .anim-caret {
+      animation: none !important;
+      transition: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+      stroke-dashoffset: 0 !important;
+    }
+    .mock-bar.anim-fill[data-w="62"] { width: 62% !important; }
+    .mock-bar.anim-fill[data-w="28"] { width: 28% !important; }
+    .mock-bar.anim-fill[data-w="10"] { width: 10% !important; }
+  }
+
+  /* Mock UI screenshot styles */
+  .mock-window {
+    background: linear-gradient(180deg, #0A2152 0%, #061534 100%);
+    border: 1px solid rgba(0,204,194,0.2);
+    border-radius: 14px;
+    box-shadow:
+      0 30px 80px -30px rgba(0,0,0,0.8),
+      0 0 0 1px rgba(255,255,255,0.04),
+      0 0 60px -20px rgba(0,204,194,0.3);
+    overflow: hidden;
+  }
+  .mock-chrome {
+    background: rgba(0,0,0,0.3);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    padding: 10px 14px;
+    display:flex; align-items:center; gap: 6px;
+  }
+  .mock-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .mock-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+  }
+  .mock-bar {
+    background: linear-gradient(90deg, var(--turquoise), rgba(0,204,194,0.4));
+    border-radius: 3px; height: 6px;
+  }
+  .floating-badge {
+    position: absolute;
+    background: #061534;
+    border: 1px solid rgba(0,204,194,0.3);
+    border-radius: 10px;
+    padding: 10px 14px;
+    box-shadow: 0 10px 30px -8px rgba(0,0,0,0.6);
+    font-size: 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+</style>
+</head>
+<body class="antialiased">
+
+<!-- Nav -->
+<header class="relative z-20">
+  <nav class="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
+    <a href="#" class="flex items-center gap-2">
+      <!-- Replace with <img src="assets/brand/logo.jpg" class="h-7" alt="Logo"/> once logo is dropped in -->
+      <div class="w-8 h-8 rounded-lg grid place-items-center" style="background: var(--turquoise);">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00183E" stroke-width="2.75"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+      </div>
+      <span class="font-semibold tracking-tight">Your Brand</span>
+    </a>
+    <div class="hidden md:flex items-center gap-8 text-sm text-white/70">
+      <a href="#features" class="hover:text-white">Platform</a>
+      <a href="#features" class="hover:text-white">Features</a>
+      <a href="#faq" class="hover:text-white">FAQ</a>
+      <a href="#" class="hover:text-white">Pricing</a>
+    </div>
+    <a href="#demo" class="text-sm surface px-4 py-2 rounded-full hover:bg-white/10 transition">Book a demo →</a>
+  </nav>
+</header>
+
+<!-- Hero + Form -->
+<section class="relative bg-grad">
+  <div class="max-w-6xl mx-auto px-6 pt-10 pb-24 grid lg:grid-cols-2 gap-16 items-start">
+
+    <!-- Left copy -->
+    <div class="pt-6">
+      <div class="inline-flex items-center gap-2 surface px-3 py-1.5 rounded-full text-xs text-white/80">
+        <span class="pill-dot"></span>
+        Trusted by 4,000+ event teams worldwide
+      </div>
+
+      <h1 class="mt-6 text-5xl md:text-6xl font-bold tracking-tight leading-[1.05]">
+        One platform for <span class="italic-serif">every</span> event you run.
+      </h1>
+
+      <p class="mt-6 text-lg text-white/70 leading-relaxed max-w-xl">
+        Unify participant management, live streaming, and real-time engagement —
+        so your in-person, virtual, and hybrid events run from a single, branded hub.
+      </p>
+
+      <ul class="mt-8 space-y-3 text-white/80 text-[15px]">
+        <li class="flex gap-3"><span class="check-icon">⏱</span> 20-minute session via Zoom</li>
+        <li class="flex gap-3"><span class="check-icon">✓</span> Tailored to your event type — in-person, hybrid, or digital</li>
+        <li class="flex gap-3"><span class="check-icon">🔒</span> No credit card required</li>
+      </ul>
+
+      <!-- Client logos (JPEG tiles) -->
+      <div class="mt-12">
+        <p class="text-xs uppercase tracking-widest text-white/40">Powering events at</p>
+        <div class="mt-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 max-w-xl">
+          <!-- Drop your JPEGs into /assets/logos/ and update the src paths.
+               Example: <div class="logo-tile"><img src="assets/logos/northwind.jpg" alt="Northwind"></div> -->
+          <div class="logo-tile"><img src="assets/logos/circle-k.jpg" alt="Circle K"></div>
+          <div class="logo-tile"><img src="assets/logos/ehin.jpg" alt="EHiN"></div>
+          <div class="logo-tile"><img src="assets/logos/ministry-foreign-affairs.jpg" alt="Ministry of Foreign Affairs"></div>
+          <div class="logo-tile"><img src="assets/logos/tekna.jpg" alt="Tekna"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: demo form -->
+    <div id="demo" class="lg:sticky lg:top-8">
+      <div class="surface rounded-2xl p-7 md:p-8 shadow-2xl relative overflow-hidden">
+        <!-- subtle accent fleck, top-right -->
+        <div class="absolute -top-8 -right-8 w-24 h-24 rounded-full opacity-30" style="background: var(--turquoise); filter: blur(40px);"></div>
+
+        <div class="relative">
+          <h2 class="text-2xl font-bold tracking-tight">Schedule your demo</h2>
+          <p class="text-sm text-white/55 mt-1">Takes less than 60 seconds.</p>
+        </div>
+
+        <form class="mt-6 space-y-4 relative" onsubmit="event.preventDefault(); document.getElementById('success').classList.remove('hidden'); this.classList.add('hidden');">
+          <div>
+            <label class="text-xs font-semibold text-white/70">Work email <span style="color:var(--turquoise)">*</span></label>
+            <input required type="email" autocomplete="email" class="ring-glow mt-1.5 w-full bg-white/5 border border-white/10 rounded-lg px-3.5 py-3 text-[15px] placeholder-white/30" placeholder="name@company.com"/>
+          </div>
+
+          <div>
+            <label class="text-xs font-semibold text-white/70">Company / Organization <span style="color:var(--turquoise)">*</span></label>
+            <input required type="text" autocomplete="organization" class="ring-glow mt-1.5 w-full bg-white/5 border border-white/10 rounded-lg px-3.5 py-3 text-[15px] placeholder-white/30" placeholder="Acme Events Inc."/>
+          </div>
+
+          <div>
+            <label class="text-xs font-semibold text-white/70">Event type <span style="color:var(--turquoise)">*</span></label>
+            <div class="mt-1.5 grid grid-cols-3 gap-2 text-sm">
+              <label class="cursor-pointer"><input type="radio" name="type" class="peer sr-only" checked><div class="text-center px-3 py-2.5 rounded-lg border border-white/10 bg-white/5 peer-checked:border-turquoise peer-checked:bg-turquoise/10 peer-checked:text-turquoise transition">Physical</div></label>
+              <label class="cursor-pointer"><input type="radio" name="type" class="peer sr-only"><div class="text-center px-3 py-2.5 rounded-lg border border-white/10 bg-white/5 peer-checked:border-turquoise peer-checked:bg-turquoise/10 peer-checked:text-turquoise transition">Hybrid</div></label>
+              <label class="cursor-pointer"><input type="radio" name="type" class="peer sr-only"><div class="text-center px-3 py-2.5 rounded-lg border border-white/10 bg-white/5 peer-checked:border-turquoise peer-checked:bg-turquoise/10 peer-checked:text-turquoise transition">Digital</div></label>
+            </div>
+          </div>
+
+          <label class="flex items-start gap-2.5 pt-1 cursor-pointer">
+            <input type="checkbox" class="mt-0.5 w-4 h-4 accent-turquoise rounded cursor-pointer" style="accent-color: var(--turquoise);">
+            <span class="text-xs text-white/60 leading-relaxed">Send me product updates and event tips. We respect your privacy — see our <a href="#" class="underline hover:text-white/80" style="color: var(--turquoise);">Privacy Policy</a>.</span>
+          </label>
+
+          <button type="submit" class="btn-primary w-full py-3.5 rounded-lg font-semibold tracking-tight text-base">
+            Schedule My Demo
+          </button>
+
+          <!-- Reassurance bullets under CTA -->
+          <ul class="space-y-1.5 pt-1">
+            <li class="flex items-center gap-2 text-[13px] text-white/70"><span style="color: var(--turquoise);">✓</span> No credit card needed</li>
+            <li class="flex items-center gap-2 text-[13px] text-white/70"><span style="color: var(--turquoise);">✓</span> Join in 20 minutes via Zoom</li>
+            <li class="flex items-center gap-2 text-[13px] text-white/70"><span style="color: var(--turquoise);">✓</span> Calendar invite + Zoom link sent instantly</li>
+          </ul>
+        </form>
+
+        <div id="success" class="hidden text-center py-8 relative">
+          <div class="mx-auto w-14 h-14 rounded-full grid place-items-center text-2xl" style="background: rgba(0,204,194,0.15); color: var(--turquoise);">✓</div>
+          <h3 class="mt-5 text-2xl font-bold tracking-tight">Demo scheduled!</h3>
+          <p class="text-sm text-white/65 mt-2">Check your email for:</p>
+          <ul class="mt-3 space-y-1.5 text-sm text-white/75 inline-block text-left">
+            <li class="flex gap-2"><span style="color:var(--turquoise)">•</span> Calendar invite</li>
+            <li class="flex gap-2"><span style="color:var(--turquoise)">•</span> Zoom meeting link</li>
+            <li class="flex gap-2"><span style="color:var(--turquoise)">•</span> Pre-demo preparation guide</li>
+          </ul>
+          <p class="text-xs text-white/50 mt-6">Questions? Email <a href="mailto:info@tappin.no" class="underline" style="color:var(--turquoise)">info@tappin.no</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Hero product mockup -->
+<section class="relative -mt-8 pb-20">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="relative reveal">
+      <!-- Main dashboard mockup -->
+      <div class="mock-window">
+        <div class="mock-chrome">
+          <div class="mock-dot" style="background:#FF5F57"></div>
+          <div class="mock-dot" style="background:#FEBC2E"></div>
+          <div class="mock-dot" style="background:#28C840"></div>
+          <div class="ml-3 text-xs text-white/40 font-sans">app.yourbrand.com/events/annual-summit</div>
+        </div>
+        <div class="p-6 md:p-8 grid md:grid-cols-[220px_1fr] gap-6">
+          <!-- Sidebar -->
+          <div class="space-y-1 text-sm">
+            <div class="flex items-center gap-2 px-3 py-2 rounded-lg" style="background: rgba(0,204,194,0.12); color: var(--turquoise);">
+              <div class="w-4 h-4 rounded bg-turquoise/30"></div> Dashboard
+            </div>
+            <div class="flex items-center gap-2 px-3 py-2 rounded-lg text-white/60"><div class="w-4 h-4 rounded bg-white/10"></div>Attendees</div>
+            <div class="flex items-center gap-2 px-3 py-2 rounded-lg text-white/60"><div class="w-4 h-4 rounded bg-white/10"></div>Live stream</div>
+            <div class="flex items-center gap-2 px-3 py-2 rounded-lg text-white/60"><div class="w-4 h-4 rounded bg-white/10"></div>Engagement</div>
+            <div class="flex items-center gap-2 px-3 py-2 rounded-lg text-white/60"><div class="w-4 h-4 rounded bg-white/10"></div>Analytics</div>
+            <div class="flex items-center gap-2 px-3 py-2 rounded-lg text-white/60"><div class="w-4 h-4 rounded bg-white/10"></div>Branding</div>
+          </div>
+          <!-- Main -->
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <div class="font-display font-bold text-lg">Annual Summit 2026</div>
+                <div class="text-xs text-white/50 mt-0.5">Hybrid · 3,482 registered · Live in 2 days</div>
+              </div>
+              <div class="text-xs px-2.5 py-1 rounded-full" style="background: rgba(0,204,194,0.15); color: var(--turquoise);">● Live preview</div>
+            </div>
+            <div class="grid grid-cols-3 gap-3 mb-4">
+              <div class="mock-card p-3">
+                <div class="text-[10px] text-white/50 uppercase tracking-wider">Registrations</div>
+                <div class="font-display font-bold text-xl mt-1">3,482</div>
+                <div class="text-[11px]" style="color: var(--turquoise);">+124 today</div>
+              </div>
+              <div class="mock-card p-3">
+                <div class="text-[10px] text-white/50 uppercase tracking-wider">Check-in rate</div>
+                <div class="font-display font-bold text-xl mt-1">87%</div>
+                <div class="text-[11px]" style="color: var(--yellow);">vs 71% avg</div>
+              </div>
+              <div class="mock-card p-3">
+                <div class="text-[10px] text-white/50 uppercase tracking-wider">Engagement</div>
+                <div class="font-display font-bold text-xl mt-1">4.6/5</div>
+                <div class="text-[11px] text-white/40">1,204 responses</div>
+              </div>
+            </div>
+            <div class="mock-card p-4">
+              <div class="flex items-center justify-between mb-3">
+                <div class="text-xs text-white/70 font-semibold">Attendee activity · last 7 days</div>
+                <div class="flex gap-2 text-[10px] text-white/40">
+                  <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full" style="background:var(--turquoise)"></span>Registered</span>
+                  <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full" style="background:var(--pink)"></span>Engaged</span>
+                </div>
+              </div>
+              <!-- Bar chart -->
+              <div class="flex items-end gap-2 h-24">
+                <div class="anim-bar flex-1 flex flex-col gap-1 justify-end"><div style="height:40%;background:var(--turquoise);opacity:.8;border-radius:3px"></div><div style="height:25%;background:var(--pink);opacity:.6;border-radius:3px"></div></div>
+                <div class="anim-bar flex-1 flex flex-col gap-1 justify-end"><div style="height:55%;background:var(--turquoise);opacity:.8;border-radius:3px"></div><div style="height:35%;background:var(--pink);opacity:.6;border-radius:3px"></div></div>
+                <div class="anim-bar flex-1 flex flex-col gap-1 justify-end"><div style="height:70%;background:var(--turquoise);opacity:.8;border-radius:3px"></div><div style="height:45%;background:var(--pink);opacity:.6;border-radius:3px"></div></div>
+                <div class="anim-bar flex-1 flex flex-col gap-1 justify-end"><div style="height:60%;background:var(--turquoise);opacity:.8;border-radius:3px"></div><div style="height:40%;background:var(--pink);opacity:.6;border-radius:3px"></div></div>
+                <div class="anim-bar flex-1 flex flex-col gap-1 justify-end"><div style="height:85%;background:var(--turquoise);opacity:.8;border-radius:3px"></div><div style="height:55%;background:var(--pink);opacity:.6;border-radius:3px"></div></div>
+                <div class="anim-bar flex-1 flex flex-col gap-1 justify-end"><div style="height:95%;background:var(--turquoise);opacity:.8;border-radius:3px"></div><div style="height:70%;background:var(--pink);opacity:.6;border-radius:3px"></div></div>
+                <div class="anim-bar flex-1 flex flex-col gap-1 justify-end"><div style="height:100%;background:var(--turquoise);opacity:.9;border-radius:3px"></div><div style="height:80%;background:var(--pink);opacity:.7;border-radius:3px"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating badges around the mockup -->
+      <div class="floating-badge anim-bob hidden md:flex" style="top: 18%; left: -40px;">
+        <span class="w-2 h-2 rounded-full anim-online" style="background:var(--turquoise);"></span>
+        <span class="text-white/80">124 attendees online</span>
+      </div>
+      <div class="floating-badge anim-bob-delay hidden md:flex" style="bottom: 12%; right: -30px;">
+        <span style="color: var(--yellow);">★</span>
+        <span class="text-white/80">Poll: 98% engaged</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-fade max-w-6xl mx-auto"></div>
+
+<!-- Features -->
+<div class="section-teal">
+<section id="features" class="max-w-6xl mx-auto px-6 py-24">
+  <div class="max-w-2xl">
+    <p class="text-xs uppercase tracking-widest" style="color: var(--turquoise);">The platform</p>
+    <h2 class="mt-3 text-3xl md:text-4xl font-bold tracking-tight">
+      Everything your event needs, <span class="italic-serif text-white/80" style="color:#BFEFEC">nothing it doesn't.</span>
+    </h2>
+    <p class="mt-4 text-white/60">Stop stitching together registration tools, streaming software, and engagement apps. One platform, whole lifecycle.</p>
+  </div>
+
+  <div class="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+    <!-- Card 1 - turquoise (primary) -->
+    <div class="feature-card surface rounded-xl p-6">
+      <div class="w-9 h-9 rounded-lg grid place-items-center" style="background: rgba(0,204,194,0.15); color: var(--turquoise);">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+      </div>
+      <h3 class="mt-4 font-semibold">Participant management</h3>
+      <p class="mt-1.5 text-sm text-white/60">Registration, ticketing, check-in, and attendee profiles — one source of truth.</p>
+    </div>
+
+    <!-- Card 2 - turquoise -->
+    <div class="feature-card surface rounded-xl p-6">
+      <div class="w-9 h-9 rounded-lg grid place-items-center" style="background: rgba(0,204,194,0.15); color: var(--turquoise);">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+      </div>
+      <h3 class="mt-4 font-semibold">Built-in live streaming</h3>
+      <p class="mt-1.5 text-sm text-white/60">Broadcast in HD to any audience size — no third-party studio software required.</p>
+    </div>
+
+    <!-- Card 3 - yellow accent (sparing) -->
+    <div class="feature-card surface rounded-xl p-6">
+      <div class="w-9 h-9 rounded-lg grid place-items-center" style="background: rgba(248,210,16,0.14); color: var(--yellow);">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      </div>
+      <h3 class="mt-4 font-semibold">Polls, Q&A & chat</h3>
+      <p class="mt-1.5 text-sm text-white/60">Real-time engagement tools that keep audiences leaning in, not tuning out.</p>
+    </div>
+
+    <!-- Card 4 - turquoise -->
+    <div class="feature-card surface rounded-xl p-6">
+      <div class="w-9 h-9 rounded-lg grid place-items-center" style="background: rgba(0,204,194,0.15); color: var(--turquoise);">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/></svg>
+      </div>
+      <h3 class="mt-4 font-semibold">Hybrid by design</h3>
+      <p class="mt-1.5 text-sm text-white/60">Run in-person, virtual, or both from one dashboard — attendees get one experience.</p>
+    </div>
+
+    <!-- Card 5 - orange accent (sparing) -->
+    <div class="feature-card surface rounded-xl p-6">
+      <div class="w-9 h-9 rounded-lg grid place-items-center" style="background: rgba(255,128,0,0.14); color: var(--orange);">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M4 10h16M10 4v16"/></svg>
+      </div>
+      <h3 class="mt-4 font-semibold">Full white-label</h3>
+      <p class="mt-1.5 text-sm text-white/60">Your brand, colors, logo, and domain on every screen an attendee touches.</p>
+    </div>
+
+    <!-- Card 6 - pink accent (sparing) -->
+    <div class="feature-card surface rounded-xl p-6">
+      <div class="w-9 h-9 rounded-lg grid place-items-center" style="background: rgba(250,38,160,0.14); color: var(--pink);">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg>
+      </div>
+      <h3 class="mt-4 font-semibold">Attendee analytics</h3>
+      <p class="mt-1.5 text-sm text-white/60">Track engagement, drop-off, and ROI with dashboards your marketing team will actually use.</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- Product tour -->
+<section class="max-w-6xl mx-auto px-6 py-24 space-y-28">
+  <div class="max-w-2xl">
+    <p class="text-xs uppercase tracking-widest" style="color: var(--turquoise);">Product tour</p>
+    <h2 class="mt-3 text-3xl md:text-4xl font-bold tracking-tight">See the platform <span class="italic-serif">in action</span>.</h2>
+  </div>
+
+  <!-- Tour 1: Live stream + engagement -->
+  <div class="grid lg:grid-cols-2 gap-12 items-center">
+    <div class="reveal-left">
+      <div class="text-xs uppercase tracking-widest text-white/40">01 · Live stream</div>
+      <h3 class="mt-3 text-2xl md:text-3xl font-bold tracking-tight">Broadcast without the patchwork.</h3>
+      <p class="mt-4 text-white/70">Stream keynotes in HD with built-in polls, Q&A, and chat. No OBS, no third-party studio, no AV hand-off. Your audience joins one branded URL and stays engaged for the entire session.</p>
+      <ul class="mt-5 space-y-2 text-[15px] text-white/80">
+        <li class="flex gap-3"><span class="check-icon">✓</span>Sub-second latency in interactive mode</li>
+        <li class="flex gap-3"><span class="check-icon">✓</span>Polls, reactions, and Q&A side-by-side</li>
+        <li class="flex gap-3"><span class="check-icon">✓</span>Simulcast to Zoom, Teams, YouTube, LinkedIn</li>
+      </ul>
+    </div>
+    <div class="mock-window reveal-right">
+      <div class="mock-chrome">
+        <div class="mock-dot" style="background:#FF5F57"></div>
+        <div class="mock-dot" style="background:#FEBC2E"></div>
+        <div class="mock-dot" style="background:#28C840"></div>
+        <div class="ml-3 text-xs text-white/40">Live · Keynote</div>
+      </div>
+      <div class="p-4 grid grid-cols-[1fr_180px] gap-3">
+        <!-- Video placeholder -->
+        <div class="rounded-lg relative overflow-hidden" style="aspect-ratio: 16/10; background: linear-gradient(135deg, #002a25 0%, #004742 60%, #00a89e 100%);">
+          <div class="absolute inset-0 flex items-center justify-center">
+            <div class="anim-play w-14 h-14 rounded-full flex items-center justify-center" style="background: rgba(255,255,255,0.15); backdrop-filter: blur(10px);">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><polygon points="6 4 20 12 6 20"/></svg>
+            </div>
+          </div>
+          <div class="anim-live absolute top-3 left-3 text-[10px] px-2 py-0.5 font-bold" style="background: var(--pink); color: white;">● LIVE</div>
+          <div class="absolute bottom-3 left-3 right-3 text-xs text-white/90 font-medium">The future of hybrid events</div>
+        </div>
+        <!-- Side panel -->
+        <div class="space-y-2">
+          <div class="mock-card p-2.5">
+            <div class="text-[10px] text-white/50 mb-1.5">POLL · Live</div>
+            <div class="text-[11px] text-white/80 mb-2">How will you run your next event?</div>
+            <div class="space-y-1.5">
+              <div class="text-[10px] flex justify-between"><span>Hybrid</span><span style="color:var(--turquoise)">62%</span></div>
+              <div class="mock-bar anim-fill" data-w="62" style="width: 62%"></div>
+              <div class="text-[10px] flex justify-between"><span>In-person</span><span class="text-white/60">28%</span></div>
+              <div class="mock-bar anim-fill" data-w="28" style="width: 28%; opacity: 0.5"></div>
+              <div class="text-[10px] flex justify-between"><span>Virtual</span><span class="text-white/60">10%</span></div>
+              <div class="mock-bar anim-fill" data-w="10" style="width: 10%; opacity: 0.3"></div>
+            </div>
+          </div>
+          <div class="mock-card p-2.5">
+            <div class="text-[10px] text-white/50 mb-1.5">Q&A · 24 new</div>
+            <div class="text-[11px] text-white/70 truncate">How does pricing scale…</div>
+            <div class="text-[11px] text-white/70 truncate">Can we export attendee…</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tour 2: Registration & check-in -->
+  <div class="grid lg:grid-cols-2 gap-12 items-center">
+    <div class="mock-window lg:order-1 order-2 reveal-left">
+      <div class="mock-chrome">
+        <div class="mock-dot" style="background:#FF5F57"></div>
+        <div class="mock-dot" style="background:#FEBC2E"></div>
+        <div class="mock-dot" style="background:#28C840"></div>
+        <div class="ml-3 text-xs text-white/40">Attendees</div>
+      </div>
+      <div class="p-5">
+        <div class="flex items-center gap-2 mb-4">
+          <input class="flex-1 bg-white/5 border border-white/10 rounded-md px-3 py-1.5 text-xs" placeholder="Search 3,482 attendees…" readonly>
+          <button class="text-xs px-3 py-1.5 rounded-md font-semibold" style="background: var(--turquoise); color: var(--navy);">+ Invite</button>
+        </div>
+        <div class="space-y-2">
+          <div class="anim-row flex items-center gap-3 p-2.5 mock-card">
+            <div class="w-8 h-8 rounded-full" style="background: linear-gradient(135deg, var(--turquoise), var(--pink));"></div>
+            <div class="flex-1">
+              <div class="text-xs font-medium">Maya Chen</div>
+              <div class="text-[10px] text-white/50">maya@northwind.co · VIP</div>
+            </div>
+            <span class="text-[10px] px-2 py-0.5 rounded-full" style="background: rgba(0,204,194,0.2); color: var(--turquoise);">Checked in</span>
+          </div>
+          <div class="anim-row flex items-center gap-3 p-2.5 mock-card">
+            <div class="w-8 h-8 rounded-full" style="background: linear-gradient(135deg, var(--orange), var(--yellow));"></div>
+            <div class="flex-1">
+              <div class="text-xs font-medium">Jamal Ortiz</div>
+              <div class="text-[10px] text-white/50">jamal@aperture.io · Speaker</div>
+            </div>
+            <span class="text-[10px] px-2 py-0.5 rounded-full" style="background: rgba(248,210,16,0.15); color: var(--yellow);">On stage 2:00</span>
+          </div>
+          <div class="anim-row flex items-center gap-3 p-2.5 mock-card">
+            <div class="w-8 h-8 rounded-full" style="background: linear-gradient(135deg, #6f5df6, var(--pink));"></div>
+            <div class="flex-1">
+              <div class="text-xs font-medium">Priya Raman</div>
+              <div class="text-[10px] text-white/50">priya@helix.dev · Attendee</div>
+            </div>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-white/60">Registered</span>
+          </div>
+          <div class="anim-row flex items-center gap-3 p-2.5 mock-card">
+            <div class="w-8 h-8 rounded-full" style="background: linear-gradient(135deg, var(--turquoise), #0077b6);"></div>
+            <div class="flex-1">
+              <div class="text-xs font-medium">Lars Bakken</div>
+              <div class="text-[10px] text-white/50">lars@orbit.no · Sponsor</div>
+            </div>
+            <span class="text-[10px] px-2 py-0.5 rounded-full" style="background: rgba(0,204,194,0.2); color: var(--turquoise);">Checked in</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="lg:order-2 order-1 reveal-right">
+      <div class="text-xs uppercase tracking-widest text-white/40">02 · Participant management</div>
+      <h3 class="mt-3 text-2xl md:text-3xl font-bold tracking-tight">One record per attendee — across every event.</h3>
+      <p class="mt-4 text-white/70">Registration, ticketing, badges, and check-in live in the same place. Segment your audience, send reminders, and spot VIPs at the door with QR check-in or facial recognition.</p>
+      <ul class="mt-5 space-y-2 text-[15px] text-white/80">
+        <li class="flex gap-3"><span class="check-icon">✓</span>Custom registration forms with conditional logic</li>
+        <li class="flex gap-3"><span class="check-icon">✓</span>QR + facial-recognition check-in</li>
+        <li class="flex gap-3"><span class="check-icon">✓</span>Native sync to Salesforce, HubSpot, Marketo</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Tour 3: Analytics -->
+  <div class="grid lg:grid-cols-2 gap-12 items-center">
+    <div class="reveal-left">
+      <div class="text-xs uppercase tracking-widest text-white/40">03 · Analytics</div>
+      <h3 class="mt-3 text-2xl md:text-3xl font-bold tracking-tight">Prove the ROI of every event you run.</h3>
+      <p class="mt-4 text-white/70">Session-by-session engagement, drop-off, pipeline attribution, and NPS — stitched together automatically. Export to your BI tool or share a live board with leadership.</p>
+      <ul class="mt-5 space-y-2 text-[15px] text-white/80">
+        <li class="flex gap-3"><span class="check-icon">✓</span>Attendee journey tracking across sessions</li>
+        <li class="flex gap-3"><span class="check-icon">✓</span>Pipeline attribution to individual talks</li>
+        <li class="flex gap-3"><span class="check-icon">✓</span>Auto-generated post-event reports</li>
+      </ul>
+    </div>
+    <div class="mock-window reveal-right">
+      <div class="mock-chrome">
+        <div class="mock-dot" style="background:#FF5F57"></div>
+        <div class="mock-dot" style="background:#FEBC2E"></div>
+        <div class="mock-dot" style="background:#28C840"></div>
+        <div class="ml-3 text-xs text-white/40">Analytics · Annual Summit</div>
+      </div>
+      <div class="p-5">
+        <div class="grid grid-cols-4 gap-2 mb-4">
+          <div class="mock-card p-2.5"><div class="text-[9px] text-white/50 uppercase">Attended</div><div class="font-display font-bold text-base mt-0.5">3,041</div></div>
+          <div class="mock-card p-2.5"><div class="text-[9px] text-white/50 uppercase">Avg watch</div><div class="font-display font-bold text-base mt-0.5">42m</div></div>
+          <div class="mock-card p-2.5"><div class="text-[9px] text-white/50 uppercase">NPS</div><div class="font-display font-bold text-base mt-0.5" style="color:var(--turquoise)">+68</div></div>
+          <div class="mock-card p-2.5"><div class="text-[9px] text-white/50 uppercase">Pipeline</div><div class="font-display font-bold text-base mt-0.5" style="color:var(--yellow)">$2.1M</div></div>
+        </div>
+        <div class="mock-card p-3">
+          <div class="text-[10px] text-white/50 uppercase tracking-wider mb-2">Engagement by session</div>
+          <svg viewBox="0 0 300 120" class="w-full">
+            <defs>
+              <linearGradient id="grad1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#00CCC2" stop-opacity="0.4"/>
+                <stop offset="100%" stop-color="#00CCC2" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path class="anim-fade" d="M0,90 L30,70 L60,75 L90,45 L120,50 L150,25 L180,35 L210,15 L240,30 L270,20 L300,40 L300,120 L0,120 Z" fill="url(#grad1)"/>
+            <path class="anim-path" d="M0,90 L30,70 L60,75 L90,45 L120,50 L150,25 L180,35 L210,15 L240,30 L270,20 L300,40" stroke="#00CCC2" stroke-width="2" fill="none"/>
+            <circle class="anim-fade delay-2" cx="210" cy="15" r="3" fill="#FA26A0"/>
+            <circle class="anim-fade delay-2" cx="270" cy="20" r="3" fill="#F8D210"/>
+          </svg>
+          <div class="flex justify-between text-[9px] text-white/40 mt-2">
+            <span>9am</span><span>11am</span><span>1pm</span><span>3pm</span><span>5pm</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-fade max-w-6xl mx-auto"></div>
+
+<!-- Testimonial -->
+<section class="max-w-5xl mx-auto px-6 py-16">
+  <div class="surface rounded-2xl p-8 md:p-12 text-center" style="background: linear-gradient(180deg, rgba(0,71,66,0.45), rgba(0,24,62,0.2)); border-color: rgba(0,204,194,0.15);">
+    <p class="italic-serif text-2xl md:text-3xl leading-snug" style="color:#EAF0F6;">
+      "We consolidated four tools into one. Our hybrid summit ran without a single AV hand-off, and our team got their evenings back."
+    </p>
+    <div class="mt-6 flex items-center justify-center gap-3 text-sm">
+      <div class="w-9 h-9 rounded-full" style="background: var(--turquoise);"></div>
+      <div class="text-left">
+        <div class="font-medium">Maya Chen</div>
+        <div class="text-white/50 text-xs">Head of Events, Northwind</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="max-w-3xl mx-auto px-6 py-20">
+  <h2 class="text-3xl font-bold tracking-tight text-center">Common questions</h2>
+  <div class="mt-10 divide-y divide-white/10 border-y border-white/10">
+    <details class="group py-5">
+      <summary class="flex justify-between items-center cursor-pointer list-none">
+        <span class="font-medium">How long is the demo?</span>
+        <span class="text-white/40 group-open:rotate-45 transition">+</span>
+      </summary>
+      <p class="mt-3 text-sm text-white/60">About 30 minutes — tailored to your event type and team size.</p>
+    </details>
+    <details class="group py-5">
+      <summary class="flex justify-between items-center cursor-pointer list-none">
+        <span class="font-medium">Can we run events for 10,000+ attendees?</span>
+        <span class="text-white/40 group-open:rotate-45 transition">+</span>
+      </summary>
+      <p class="mt-3 text-sm text-white/60">Yes. Our streaming infrastructure scales to six-figure audiences with sub-second latency in interactive mode.</p>
+    </details>
+    <details class="group py-5">
+      <summary class="flex justify-between items-center cursor-pointer list-none">
+        <span class="font-medium">Does it integrate with our CRM?</span>
+        <span class="text-white/40 group-open:rotate-45 transition">+</span>
+      </summary>
+      <p class="mt-3 text-sm text-white/60">Native integrations with Salesforce, HubSpot, Marketo, and an open API for everything else.</p>
+    </details>
+    <details class="group py-5">
+      <summary class="flex justify-between items-center cursor-pointer list-none">
+        <span class="font-medium">Is the platform GDPR and SOC 2 compliant?</span>
+        <span class="text-white/40 group-open:rotate-45 transition">+</span>
+      </summary>
+      <p class="mt-3 text-sm text-white/60">Yes — SOC 2 Type II certified, GDPR compliant, with regional data residency options.</p>
+    </details>
+  </div>
+</section>
+
+<!-- Footer CTA -->
+<section class="max-w-6xl mx-auto px-6 pb-20">
+  <div class="surface rounded-2xl p-10 text-center bg-grad">
+    <h3 class="text-3xl md:text-4xl font-bold tracking-tight">Your next event, on one platform.</h3>
+    <p class="mt-3 text-white/60">See how teams like yours run flagship events without the patchwork of tools.</p>
+    <a href="#demo" class="btn-primary inline-block mt-6 px-6 py-3 rounded-lg font-semibold">Book a demo</a>
+  </div>
+</section>
+
+<footer class="section-deep border-t border-white/5">
+  <div class="max-w-6xl mx-auto px-6 py-14">
+    <div class="grid md:grid-cols-[1fr_auto] gap-10 items-start">
+      <div>
+        <h3 class="text-xl font-bold tracking-tight">Questions? We're here to help.</h3>
+        <p class="text-sm text-white/55 mt-1.5">Reach out and our team will get back within 1 business day.</p>
+        <div class="mt-6 grid sm:grid-cols-3 gap-6 text-sm">
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-lg grid place-items-center flex-shrink-0" style="background: rgba(0,204,194,0.12); color: var(--turquoise);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+            </div>
+            <div>
+              <div class="text-[11px] uppercase tracking-wider text-white/40">Phone</div>
+              <a href="tel:+4722120242" class="text-white/85 hover:text-white block mt-0.5">+47 22 12 02 42</a>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-lg grid place-items-center flex-shrink-0" style="background: rgba(0,204,194,0.12); color: var(--turquoise);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <div class="text-[11px] uppercase tracking-wider text-white/40">Email</div>
+              <a href="mailto:info@tappin.no" class="text-white/85 hover:text-white block mt-0.5">info@tappin.no</a>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-lg grid place-items-center flex-shrink-0" style="background: rgba(0,204,194,0.12); color: var(--turquoise);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <div class="text-[11px] uppercase tracking-wider text-white/40">Hours</div>
+              <div class="text-white/85 mt-0.5">Mon–Fri, 9am–5pm CET</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mt-12 pt-6 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-white/40">
+      <div>© 2026 Tappin. All rights reserved.</div>
+      <div class="flex gap-6">
+        <a href="#" class="hover:text-white/70">Privacy Policy</a>
+        <a href="#" class="hover:text-white/70">GDPR</a>
+        <a href="#" class="hover:text-white/70">Data Processing Agreement</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll-triggered reveal animations
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -80px 0px' });
+
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-stagger').forEach(el => io.observe(el));
+
+  // Trigger in-mockup animations (bars, poll fills, chart draw, attendee rows) when each mock-window enters view
+  const playIO = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        // Small delay so the mockup's entrance animation starts first
+        setTimeout(() => entry.target.classList.add('playing'), 150);
+        playIO.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.25, rootMargin: '0px 0px -60px 0px' });
+
+  document.querySelectorAll('.mock-window').forEach(el => playIO.observe(el));
+</script>
+
+</body>
+</html>
